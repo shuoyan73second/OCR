@@ -1,0 +1,67 @@
+# ===============================================================================
+# Requirements for OCR_GRADIO_V7_完整位置辨識版.py
+# DeepSeek OCR 完整位置辨識版所需套件
+# ===============================================================================
+
+# 核心深度學習套件
+torch==2.6.0
+torchvision
+torchaudio
+transformers==4.46.3
+tokenizers==0.20.3
+einops
+addict
+easydict
+timm
+shapely
+opencv-python
+
+# Gradio 網頁介面
+gradio
+
+# PDF 處理套件（圖片轉換）
+pdf2image
+Pillow
+
+# PDF 位置提取套件（新增）
+pdfplumber          # 提取文字與表格位置
+PyMuPDF             # 提取圖片位置（也稱為 fitz）
+
+# 簡繁轉換套件（增強版）
+opencc-python-reimplemented
+
+# 量化支援（GPU 加速）
+bitsandbytes
+accelerate
+
+# 其他工具
+python-multipart
+
+# ===============================================================================
+# 安裝說明
+# ===============================================================================
+#
+# 1. 基本安裝（所有套件）：
+#    pip install -r requirements_v7.txt
+#
+# 2. 額外需要安裝的系統工具（Windows）：
+#    - Poppler for Windows（PDF 轉圖片功能）
+#      下載：https://github.com/oschwartz10612/poppler-windows/releases/
+#      解壓後將 bin 資料夾加入系統 PATH
+#
+# 3. 驗證安裝：
+#    python -c "import pdfplumber, fitz, opencc; print('所有套件已正確安裝')"
+#
+# ===============================================================================
+# 功能對應套件
+# ===============================================================================
+#
+# 圖片位置提取：PyMuPDF (fitz)
+# 表格位置提取：pdfplumber
+# 文字位置提取：pdfplumber
+# 簡繁轉換：opencc-python-reimplemented
+# OCR 辨識：transformers + DeepSeek-OCR
+# PDF 轉圖片：pdf2image + poppler
+# 網頁介面：gradio
+#
+# ===============================================================================
